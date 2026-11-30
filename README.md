@@ -153,8 +153,10 @@ public static GameManager Instance { get; private set; }
     public Sprite[] characterPortraits = new Sprite[2];
     public Image portraitImage;
 ```
+
 Junto do metodo ApplyCharacter, é o responsável por realizar a troca dos sprites quando você seleciona o seu personagem na Cena inicial, permitindo que o jogador use dos dois personagens(também altera a imagem do HUD a depender de qual personagem ele escolher). Naturalmente o jogador ja inicia o jogo como Capitã Silva, mas pode alterar para o Capitão Silva.
 
+<img src="Assets/Scenes/FotoExemplo.png" alt="Imagem do projeto" width="600">
 
 ```csharp
     [Header("Pontuação")]
