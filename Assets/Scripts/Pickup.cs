@@ -21,13 +21,13 @@ public class Pickup : MonoBehaviour
         if (type == PickupType.Ammo)
         {
             PlayerShooting shooting = other.GetComponentInParent<PlayerShooting>();
-            if (shooting == null || shooting.CurrentAmmo >= shooting.maxAmmo) return; // cheio: não consome
+            if (shooting == null || !shooting.CanReceiveAmmo) return; // reserva cheia: não consome
             shooting.AddAmmo(amount);
         }
         else
         {
             Health health = other.GetComponentInParent<Health>();
-            if (health == null || health.CurrentHealth >= health.maxHealth) return;   // cheio: não consome
+            if (health == null || health.CurrentHealth >= health.maxHealth) return;   // vida cheia: não consome
             health.Heal(amount);
         }
 

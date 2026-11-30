@@ -11,6 +11,8 @@ public class Bullet : MonoBehaviour
     public GameObject muzzleFlashPrefab;   // clarão ao disparar (sprites de GunFire)
     public GameObject hitEffectPrefab;     // sangue ao acertar um zumbi (sprites de Blood)
     public float flashAngleOffset = 0f;    // ajuste se o clarão aparecer girado errado
+    public Vector2 flashOffset = Vector2.zero; // desloca o clarão (ex.: Y negativo desce o clarão até a ponta da arma)
+    public float flashForward = 0f;
 
     private Rigidbody2D rb;
 

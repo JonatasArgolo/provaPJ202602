@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(PlayerController))]
@@ -8,16 +9,27 @@ public class PlayerShooting : MonoBehaviour
     public Transform firePoint;      // ponta do rifle (filho vazio do Player)
     public float fireRate = 0.25f;
 
-    [Header("Munição")]
-    public int maxAmmo = 60;
-    public int startAmmo = 30;
-    public int CurrentAmmo { get; private set; }
+    [Header("Munição e recarga")]
+    public int magazineSize = 30;    // balas no pente
+    public int startReserve = 30;    // balas guardadas no começo
+    public int maxReserve = 90;      // máximo de balas guardadas
+    public float reloadTime = 1.2f;
+    public KeyCode reloadKey = KeyCode.R;
 
     [Header("Efeitos e animação (opcional)")]
-    public GameObject muzzleFlashPrefab;       // prefab com DirectionalSpriteAnimator (SpriteSet_GunFire)
-    public float muzzleFlashLifetime = 0.2f;   // usado se o prefab não se destruir sozinho
-    public string shootState = "Attack1";      // estado do SpriteSet do Player (teste Attack3 / Attack4)
+    public GameObject muzzleFlashPrefab;       // (o clarão agora fica no prefab da Bullet; mantido por compatibilidade)
+    public float muzzleFlashLifetime = 0.2f;
+    public string shootState = "Attack1";      // estado do SpriteSet do Player
     public float shootAnimSpeed = 3f;
+
+    public int MagazineAmmo { get; private set; }
+    public int ReserveAmmo { get; private set; }
+    public bool IsReloading { get; private set; }
+
+    // Compatibilidade com scripts antigos (Pickup / HUD)
+    public int CurrentAmmo => MagazineAmmo + ReserveAmmo;
+    public int maxAmmo => magazineSize + maxReserve;
+    public bool CanReceiveAmmo => ReserveAmmo < maxReserve;
 
     public event Action<int> OnAmmoChanged;
 
@@ -27,22 +39,43 @@ public class PlayerShooting : MonoBehaviour
     void Start()
     {
         player = GetComponent<PlayerController>();
-        CurrentAmmo = startAmmo;
-        OnAmmoChanged?.Invoke(CurrentAmmo);
+        MagazineAmmo = magazineSize;
+        ReserveAmmo = Mathf.Min(startReserve, maxReserve);
+        Notify();
     }
 
     void Update()
     {
-        if (!player.canMove) return;
+        if (!player.canMove || IsReloading) return;
+
+        if (Input.GetKeyDown(reloadKey))
+        {
+            StartReload();
+            return;
+        }
+
         if (Input.GetMouseButton(0) || Input.GetKey(KeyCode.Space)) TryShoot();
     }
 
     void TryShoot()
     {
-        if (Time.time < nextFireTime || CurrentAmmo <= 0) return;
+        if (Time.time < nextFireTime) return;
+
+        if (MagazineAmmo <= 0)
+        {
+            StartReload(); // pente vazio: recarrega sozinho
+            return;
+        }
+
+        if (bulletPrefab == null)
+        {
+            Debug.LogWarning("PlayerShooting: falta arrastar o prefab da Bullet em 'Bullet Prefab'.");
+            return;
+        }
+
         nextFireTime = Time.time + fireRate;
-        CurrentAmmo--;
-        OnAmmoChanged?.Invoke(CurrentAmmo);
+        MagazineAmmo--;
+        Notify();
 
         Vector3 pos = firePoint != null ? firePoint.position : transform.position;
         Vector2 dir = player.AimDirection;
@@ -50,29 +83,42 @@ public class PlayerShooting : MonoBehaviour
         Bullet b = Instantiate(bulletPrefab, pos, Quaternion.identity);
         b.Launch(dir);
 
-        if (muzzleFlashPrefab != null)
-        {
-            GameObject fx = Instantiate(muzzleFlashPrefab, pos, Quaternion.identity);
-            DirectionalSpriteAnimator fxAnim = fx.GetComponent<DirectionalSpriteAnimator>();
-            if (fxAnim != null)
-            {
-                fxAnim.SetFacing(dir);
-                if (!fxAnim.destroyWhenFinished) Destroy(fx, muzzleFlashLifetime);
-            }
-            else
-            {
-                float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
-                fx.transform.rotation = Quaternion.Euler(0f, 0f, angle);
-                Destroy(fx, muzzleFlashLifetime);
-            }
-        }
-
         player.PlayShootAnimation(shootState, shootAnimSpeed);
+
+        if (MagazineAmmo == 0) StartReload(); // acabou o pente: recarrega automaticamente
     }
 
+    public void StartReload()
+    {
+        if (IsReloading || MagazineAmmo >= magazineSize || ReserveAmmo <= 0) return;
+        StartCoroutine(ReloadRoutine());
+    }
+
+    IEnumerator ReloadRoutine()
+    {
+        IsReloading = true;
+        Notify();
+        yield return new WaitForSeconds(reloadTime);
+
+        int needed = magazineSize - MagazineAmmo;
+        int taken = Mathf.Min(needed, ReserveAmmo);
+        MagazineAmmo += taken;
+        ReserveAmmo -= taken;
+
+        IsReloading = false;
+        Notify();
+    }
+
+    // Chamado pelo Pickup: soma na reserva
     public void AddAmmo(int amount)
     {
-        CurrentAmmo = Mathf.Min(maxAmmo, CurrentAmmo + amount);
-        OnAmmoChanged?.Invoke(CurrentAmmo);
+        ReserveAmmo = Mathf.Min(maxReserve, ReserveAmmo + amount);
+        Notify();
+        if (MagazineAmmo == 0 && !IsReloading) StartReload();
+    }
+
+    void Notify()
+    {
+        OnAmmoChanged?.Invoke(MagazineAmmo);
     }
 }

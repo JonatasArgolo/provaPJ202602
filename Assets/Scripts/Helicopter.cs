@@ -2,12 +2,17 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 
-// Coloque no objeto "Helicoptero" junto com um CircleCollider2D (Is Trigger)
+// No objeto "Helicoptero": um CircleCollider2D com Is Trigger (área de embarque, raio ~3)
+// Opcional: um objeto FILHO "Bloqueio" com BoxCollider2D (sólido) que impede passar pelo
+// helicóptero enquanto a horda estiver viva. Arraste o filho em "Solid Blocker".
 [RequireComponent(typeof(Collider2D))]
 public class Helicopter : MonoBehaviour
 {
     [Tooltip("Opcional: spawners da horda final (a vitória só libera depois que todos nasceram)")]
     public ZombieSpawner[] hordeSpawners;
+
+    [Tooltip("Collider SÓLIDO (em um objeto filho). É desligado quando a horda acaba")]
+    public Collider2D solidBlocker;
 
     [Header("Mensagens (opcional)")]
     public TMP_Text hintText;
@@ -32,6 +37,12 @@ public class Helicopter : MonoBehaviour
                     if (s != null && !s.HasSpawned) return false;
             return ZombieController.HordeAlive == 0;
         }
+    }
+
+    void Update()
+    {
+        // enquanto houver horda: sólido. Horda eliminada: o player pode entrar.
+        if (solidBlocker != null) solidBlocker.enabled = !IsUnlocked;
     }
 
     void OnTriggerStay2D(Collider2D other)

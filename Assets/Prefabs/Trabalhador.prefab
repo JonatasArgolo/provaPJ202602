@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ZombieController
   zombieName: Trabalhador Rural
   isHorde: 1
-  speed: 1.8
+  speed: 2.3
   detectionRange: 10
   contactDamage: 20
   attackRange: 0.5

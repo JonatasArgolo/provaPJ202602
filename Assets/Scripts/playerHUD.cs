@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class playerHUD : MonoBehaviour
+public class PlayerHUD : MonoBehaviour
 {
     public Health playerHealth;
     public PlayerShooting playerShooting;
@@ -22,6 +22,10 @@ public class playerHUD : MonoBehaviour
         }
 
         if (playerShooting != null && ammoText != null)
-            ammoText.text = "Munição: " + playerShooting.CurrentAmmo + " / " + playerShooting.maxAmmo;
+        {
+            ammoText.text = playerShooting.IsReloading
+                ? "Recarregando..."
+                : "Munição: " + playerShooting.MagazineAmmo + " / " + playerShooting.ReserveAmmo;
+        }
     }
 }

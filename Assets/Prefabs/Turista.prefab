@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ZombieController
   zombieName: Turista Infectado
   isHorde: 1
-  speed: 3.2
+  speed: 1.5
   detectionRange: 10
   contactDamage: 12
   attackRange: 0.5

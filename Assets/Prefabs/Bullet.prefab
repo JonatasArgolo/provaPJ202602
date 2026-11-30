@@ -124,9 +124,11 @@ MonoBehaviour:
   speed: 12
   damage: 25
   lifetime: 2
-  muzzleFlashPrefab: {fileID: 0}
+  muzzleFlashPrefab: {fileID: 1714068799609460316, guid: 5eeed4fe5a8112445927ffb3eed79ef6, type: 3}
   hitEffectPrefab: {fileID: 0}
   flashAngleOffset: 0
+  flashOffset: {x: 0, y: -2}
+  flashForward: 1
 --- !u!212 &7238873702783468750
 SpriteRenderer:
   serializedVersion: 2
