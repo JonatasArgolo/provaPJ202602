@@ -68,7 +68,7 @@ No código:
 
 *- FixedUpdate():* Aplica a movimentação física no corpo rígido (rb.linearVelocity = movement * speed).
 
-**- PlayShootAnimation(): **Método público chamado pelo PlayerShooting para disparar a animação de tiro.
+*- PlayShootAnimation():* Método público chamado pelo PlayerShooting para disparar a animação de tiro.
 
 *- HandleHealthChanged() e HandleDied():* Tocam a animação de dano ao perder vida e, ao morrer, travam o movimento, zeram a velocidade física e executam a animação de morte.
 
