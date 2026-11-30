@@ -1,5 +1,3 @@
-// COLOQUE ESTE ARQUIVO EM: Assets/Editor/ZombieTuneTool.cs
-// Cria o menu Tools > Zombies > Ajustar collider e alcance de ataque
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
