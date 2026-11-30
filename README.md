@@ -22,16 +22,15 @@ Atravessar a zona rural devastada em direção ao abrigo nas montanhas, eliminan
 desviando de obstáculos. No ponto de evacuação, derrotar a horda final e entrar no helicóptero.
 
 ## Principais Mecânicas:
-*- Movimentar o personagem:* O jogador controla livremente os deslocamentos nas quatro di-
-reções. A progressão geral da fase ocorre da esquerda para a di-
-reita, sem corrida automática.
+*- Movimentar o personagem:* O jogador controla livremente os deslocamentos nas quatro direções. A progressão geral da fase ocorre da esquerda para a direita, sem corrida automática.
 
-*- Ataque:* O rifle dispara projéteis que causam dano aos zumbis. Cada inimi-
-go possui pontos de vida e é eliminado quando eles chegam a zero.
+*- Ataque:* O rifle dispara projéteis que causam dano aos zumbis. Cada inimigo possui pontos de vida e é eliminado quando eles chegam a zero.
 
-*- Coletar suprimentos:* Pacotes repõem a munição limitada do rifle; kits médicos recupe-
-ram a vida do personagem, respeitando os valores máximos defi-
-nidos pela equipe.
+*- Coletar suprimentos:* Pacotes repõem a munição limitada do rifle; kits médicos recuperam a vida do personagem, respeitando os valores máximos definidos pela equipe.
+
+##Game Design
+
+A forma que escolhemos para que o jogador experimente de todo o mapa do jogo, foi a utilização de prefabs posicionados pelo mapa. Como a horda final requer muita munição, além dos zumbis que estão espalhados pelo mapa que o jogador eventualmente vai encontrar e que ele precisará matar, em algum momento o jogador vai precisar ter mais munição para eliminar toda a horda final. Isso faz com que o jogador tenha que explorar mais o mapa enquanto procura mais caixas de munição e eventualmente Medkits. Como o foco do jogo é focado mais pela cidade, inserimos algumas caixas no inicio da gameplay, além de caixas espalhadas do lado totalmente oposto que o jogador inicia a fase para que explore mais o mapa enquanto procura por elas. São necessárias 3/4 caixas de munição, contando com as munições que o jogador naturalmente inicia na fase, para que ele consiga finalizar o jogo, foi uma das formas também de fazer com que o jogador, que ja conhece a fase, não ficasse preso a somente um único lado da cidade, forçando ele a dar uma volta para encontrar as outras caixas de munição.
 
 ## Principais Scripts:
 ### PlayerController.cs
@@ -135,3 +134,101 @@ No código:
 *- TakeDamage():* Reduz a vida sem deixá-la negativa (Mathf.Max), notifica o OnHealthChanged e, caso chegue a 0, marca IsDead = true e dispara o evento OnDied.
 
 *- Heal():* Recupera vida respeitando o limite de maxHealth (Mathf.Min) — ignorando a cura se já estiver morto — e notifica o OnHealthChanged.
+
+
+
+### GameManager.cs
+
+O script GameManager é o responsável por controlar todo o jogo, desde o inicio, até o final. Ele controla as animações, o sistema de pontuação e a condição de derrota do jogo.
+
+```csharp
+public static GameManager Instance { get; private set; }
+
+    [Header("Player")]
+    public PlayerController player;
+
+    [Header("Personagem escolhido (0 = Capitão, 1 = Capitã)")]
+    public SpriteSet[] characterSpriteSets = new SpriteSet[2];   // animações (SpriteSet_Sobrevivente...)
+    public Sprite[] characterSprites = new Sprite[2];            // reserva: sprite parado
+    public Sprite[] characterPortraits = new Sprite[2];
+    public Image portraitImage;
+```
+Junto do metodo ApplyCharacter, é o responsável por realizar a troca dos sprites quando você seleciona o seu personagem na Cena inicial, permitindo que o jogador use dos dois personagens(também altera a imagem do HUD a depender de qual personagem ele escolher). Naturalmente o jogador ja inicia o jogo como Capitã Silva, mas pode alterar para o Capitão Silva.
+
+
+```csharp
+    [Header("Pontuação")]
+    public TMP_Text scoreText;
+    public int victoryBonus = 200;
+    public int Score { get; private set; }
+```
+Com os metodos AddScore e UpdateScore, permite fazer a soma e o controle da pontuação do jogador durante o jogo.
+
+
+```csharp
+    [Header("Tela final (GameOverScreen)")]
+    public GameObject endScreen;
+    public TMP_Text endTitleText;
+    public TMP_Text endScoreText;            
+    public float defeatDelay = 1.5f;
+    public string menuSceneName = "StartScene";
+
+    public bool GameEnded { get; private set; }
+
+    private Health playerHealth;
+    private bool endShown;
+```
+
+OnPlayerDied, ShowEndScreen e EndGame são os métodos que ele utiliza para iniciar as telas de condição de vitória ou derrota e permitir que o jogador retorne ao menu (BackToMenu) ou jogue novamente(RestartGame)
+
+### SpriteSet.cs
+
+Uma das partes que achamos que seria a mais complicada de aplicar ao projeto, as animações dos personagens, mas que foi de certa forma rápida, foi a inserção das animações em diferentes ângulos. O que facilitou muito a aceleração dessa parte foi a utilização de Tools, uma novidade que nunca havia testado nos projetos anteriores.
+
+```csharp
+  [System.Serializable]
+    public class Direction
+    {
+        public Sprite[] frames;
+    }
+
+    [System.Serializable]
+    public class Clip
+    {
+        public string name;
+        public float fps = 12f;
+        public Direction[] directions;
+    }
+
+```
+Ele faz o mapemanto das direções a medida que o jogador vai mexendo o cursor do mouse na tela, todo o resto do trabalho que faz essa função, tanto para a animação do player quanto para a do zombie está no SpriteSetBuilder, que cria todo o SpriteSet que me permite inserir em DirectionalSpriteAnimator (outro script do jogo) que realiza os estados que o jogador passa durante o jogo (andar, atirar, morrer, etc).
+
+### ZombieSpawner.cs
+
+Esse script permite criar spawners que espalhei pelo mapa, sendo o total 5 spawners, cada um com dois tipos de zumbi. Eles utilizam de 3 prefabs (Andarilho e Turista e alguns com o Trabalhador Rural) dos zumbis que ja existem na horda final que ja são spawnados inicialmente no mapa. Ele escolhe de forma aleatória qual tipo dos zumbis vão spawnar naquela sessão do jogo, sendo um total de 3 a 5 dependendo do spawner que o jogador se aproximar. Os spawners ficam consideravelmente próximos dos items que estão espalhados pelo mapa (Munição e Kits médicos) para que assim que ele se aproxime, ou não, ja exista a chance de aparecer mais zumbis para ele enfrentar.
+
+No geral, os zumbis foram separados desta forma:
+
+-> Andarilho: mais lento, menos vida. Consequentemente o que entrega menos pontuação.
+-> Turista Infectado: Mais rápido, mais vida. colocamos ele com uma velocidade média não tão absurda para nao dificultar a gameplay. Entrega média pontuação
+-> Trabalhador Rural: Velocidade parecido com a do Turista, coloquei uma velocidade equiparada. Utilizei dele como desafio maior, apresenta mais vida que todos e consequentemente a maior pontuação.
+
+
+```csharp
+
+    public ZombieController[] prefabs;       
+    public int count = 3;
+    public float radius = 2f;
+    public float activationDistance = 12f;   
+    public bool isFinalHorde;
+    public Transform container;              
+    public LayerMask blockingLayers = ~0;
+
+    public bool HasSpawned { get; private set; }
+
+    private Transform player;
+```
+Ele também nos permitiu ajustar o ZombieController, para definir quem era um Zumbi da horda e um zumbi de Spawn, fazendo com que o jogo não confundisse e não entregasse a condição de vitória (que fica estritamente aos zumbis perto do helicóptero).
+
+Uma das parte engraçadas durante esse processo, é que seu collider tava tão grande que os zumbis davam dano a metros de distancia, precisamos encontrar alguma alternativa de otimizar e alterar todos os colisores sem ir de um por um. Usamos de outro Tool (ZombieTuneTool) para nos auxiliar nesta parte do projeto, que também salvou bastante nosso tempo.
+
