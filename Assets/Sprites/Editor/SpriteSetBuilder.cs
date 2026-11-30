@@ -1,5 +1,3 @@
-// COLOQUE ESTE ARQUIVO EM: Assets/Editor/SpriteSetBuilder.cs
-// Cria o menu Tools > Sprites no Unity.
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
