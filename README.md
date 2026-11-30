@@ -1,5 +1,3 @@
-# provaPJ202602
-
 # Prova Prática de Programação para Jogos 2026.2
 
 LINK PLAY UNITY:
