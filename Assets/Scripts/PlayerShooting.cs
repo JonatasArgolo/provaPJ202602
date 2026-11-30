@@ -17,7 +17,7 @@ public class PlayerShooting : MonoBehaviour
     public KeyCode reloadKey = KeyCode.R;
 
     [Header("Efeitos e animação (opcional)")]
-    public GameObject muzzleFlashPrefab;       // (o clarão agora fica no prefab da Bullet; mantido por compatibilidade)
+    public GameObject muzzleFlashPrefab;       
     public float muzzleFlashLifetime = 0.2f;
     public string shootState = "Attack1";      // estado do SpriteSet do Player
     public float shootAnimSpeed = 3f;

@@ -1,7 +1,6 @@
 using UnityEngine;
 
-// Guarda todos os quadros de um personagem: estado (Idle, Run...) x direção (linha) x quadro (coluna)
-// Gerado automaticamente por Tools > Sprites > 1 - Criar SpriteSets
+
 [CreateAssetMenu(fileName = "SpriteSet", menuName = "Zombie/Sprite Set")]
 public class SpriteSet : ScriptableObject
 {

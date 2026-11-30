@@ -2,7 +2,7 @@ using UnityEngine;
 
 public enum PickupType { Ammo, Health }
 
-// Crie 2 prefabs: "AmmoPack" (type = Ammo) e "MedKit" (type = Health)
+
 [RequireComponent(typeof(Collider2D))]
 public class Pickup : MonoBehaviour
 {

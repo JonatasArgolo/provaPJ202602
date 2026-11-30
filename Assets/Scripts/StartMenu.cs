@@ -14,7 +14,7 @@ public class StartMenu : MonoBehaviour
         SelectCharacter(GameSettings.SelectedCharacter);
     }
 
-    // Ligue nos botões: OnClick -> SelectCharacter (0 ou 1)
+    
     public void SelectCharacter(int index)
     {
         GameSettings.SelectedCharacter = index;
@@ -27,7 +27,7 @@ public class StartMenu : MonoBehaviour
             selectedText.text = index == 0 ? "Capitão Silva" : "Capitã Silva";
     }
 
-    // Botão "Jogar"
+   
     public void StartGame()
     {
         SceneManager.LoadScene(gameSceneName);

@@ -1,14 +1,14 @@
 using UnityEngine;
 
-// Coloque em objetos vazios ao longo do percurso (e um na zona final, com isFinalHorde marcado)
+
 public class ZombieSpawner : MonoBehaviour
 {
-    public ZombieController[] prefabs;       // tipos que podem nascer aqui
+    public ZombieController[] prefabs;       
     public int count = 3;
     public float radius = 2f;
-    public float activationDistance = 12f;   // nasce quando o player chega perto
+    public float activationDistance = 12f;   
     public bool isFinalHorde;
-    public Transform container;              // se vazio, usa o objeto "Zombies"
+    public Transform container;              
     public LayerMask blockingLayers = ~0;
 
     public bool HasSpawned { get; private set; }

@@ -6,10 +6,10 @@ using UnityEngine;
 
 public static class ZombieTuneTool
 {
-    // ===== AJUSTE AQUI =====
+   
     const float ColliderRadius = 0.15f;   // tamanho do CircleCollider2D dos zumbis
     const float AttackRange = 0.5f;       // distância (centro a centro) para o zumbi bater no player
-    // =======================
+  
 
     [MenuItem("Tools/Zombies/Ajustar collider e alcance de ataque")]
     static void Tune()

@@ -25,7 +25,7 @@ public class GameManager : MonoBehaviour
     [Header("Tela final (GameOverScreen)")]
     public GameObject endScreen;
     public TMP_Text endTitleText;
-    public TMP_Text endScoreText;            // opcional
+    public TMP_Text endScoreText;            
     public float defeatDelay = 1.5f;
     public string menuSceneName = "StartScene";
 
@@ -99,7 +99,7 @@ public class GameManager : MonoBehaviour
 
     void OnPlayerDied(Health h) => Defeat();
 
-    // Chamado pelo helicóptero (vitória) e pela morte do player (derrota)
+   
     public void Victory() => EndGame(true, 0f);
     public void Defeat() => EndGame(false, defeatDelay);
 
@@ -132,7 +132,7 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0f;
     }
 
-    // Ligue nos botões da tela final
+  
     public void RestartGame()
     {
         Time.timeScale = 1f;

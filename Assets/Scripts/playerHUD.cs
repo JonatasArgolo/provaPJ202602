@@ -7,7 +7,7 @@ public class PlayerHUD : MonoBehaviour
     public Health playerHealth;
     public PlayerShooting playerShooting;
 
-    public Image healthFill;       // Image com Image Type = Filled
+    public Image healthFill;      
     public TMP_Text healthText;
     public TMP_Text ammoText;
 

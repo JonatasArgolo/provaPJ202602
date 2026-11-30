@@ -21,13 +21,13 @@ public class ZombieController : MonoBehaviour
 
     [Header("Animação (nomes dos estados no SpriteSet)")]
     public string idleState = "Idle";
-    public string moveState = "Walk";       // Turista: "Run"
+    public string moveState = "Walk";       
     public string attackState = "Attack1";
     public string hitState = "TakeDamage";
     public string dieState = "Die";
 
     [Header("Efeitos (opcional)")]
-    public GameObject hitEffectPrefab;      // ex.: prefab de sangue
+    public GameObject hitEffectPrefab;      
     public float deathDelay = 2f;
 
     private Rigidbody2D rb;

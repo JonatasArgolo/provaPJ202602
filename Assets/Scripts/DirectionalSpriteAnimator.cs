@@ -1,7 +1,6 @@
 using UnityEngine;
 
-// Anima o SpriteRenderer trocando os quadros do SpriteSet de acordo com o estado e a direção.
-// Substitui o Animator (REMOVA o componente Animator do objeto, senão ele sobrescreve o sprite).
+
 [RequireComponent(typeof(SpriteRenderer))]
 public class DirectionalSpriteAnimator : MonoBehaviour
 {
