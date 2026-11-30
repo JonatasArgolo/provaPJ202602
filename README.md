@@ -73,6 +73,8 @@ No código:
 *- HandleHealthChanged() e HandleDied():* Tocam a animação de dano ao perder vida e, ao morrer, travam o movimento, zeram a velocidade física e executam a animação de morte.
 
 
+<img src="Assets/Scenes/HUDPLAYER" alt="Imagem do projeto" width="600">
+
 ### Bullet.cs
 O script Bullet controla o comportamento dos projéteis: movimentação, tempo de vida, aplicação de dano por colisão e efeitos visuais de disparo e impacto. Dste modo, são necessárias variáveis como:
 ``` csharp
@@ -86,6 +88,8 @@ public GameObject hitEffectPrefab;
 public float flashAngleOffset = 0f;
 ```
 As variáveis speed, damage e lifetim definem a velocidade do tiro, o dano causado ao alvo e o tempo máximo até o projétil se autodestruir; já as de muzzleFlashPrefab e hitEffectPrefab são prefabs opcionais para o clarão do disparo e o efeito de impacto (ex.: sangue); e, por fim, a flashAngleOffset oferece ajuste manual de rotação caso o sprite do clarão apareça desalinhado.
+
+<img src="Assets/Scenes/TIROPORRADAEBOMBA" alt="Imagem do projeto" width="600">
 
  No código:
 
