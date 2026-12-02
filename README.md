@@ -28,7 +28,7 @@ desviando de obstáculos. No ponto de evacuação, derrotar a horda final e entr
 
 *- Coletar suprimentos:* Pacotes repõem a munição limitada do rifle; kits médicos recuperam a vida do personagem, respeitando os valores máximos definidos pela equipe.
 
-###Game Design
+## Game Design
 
 A forma que escolhemos para que o jogador experimente de todo o mapa do jogo, foi a utilização de prefabs posicionados pelo mapa. Como a horda final requer muita munição, além dos zumbis que estão espalhados pelo mapa que o jogador eventualmente vai encontrar e que ele precisará matar, em algum momento o jogador vai precisar ter mais munição para eliminar toda a horda final. Isso faz com que o jogador tenha que explorar mais o mapa enquanto procura mais caixas de munição e eventualmente Medkits. Como o foco do jogo é focado mais pela cidade, inserimos algumas caixas no inicio da gameplay, além de caixas espalhadas do lado totalmente oposto que o jogador inicia a fase para que explore mais o mapa enquanto procura por elas. São necessárias 3/4 caixas de munição, contando com as munições que o jogador naturalmente inicia na fase, para que ele consiga finalizar o jogo, foi uma das formas também de fazer com que o jogador, que ja conhece a fase, não ficasse preso a somente um único lado da cidade, forçando ele a dar uma volta para encontrar as outras caixas de munição.
 
